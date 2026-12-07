@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Compressor — Under 10 MB</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>PDF Compressor (&lt; 10 MB)</h1>
+    <p>Compress any large PDF file to fit under 10 MB — 100% in your browser, no upload to any server.</p>
+  </header>
+
+  <main class="container">
+    <div id="dropZone" class="drop-zone">
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+      <p class="drop-title">Drop your PDF file here</p>
+      <p class="drop-sub">or <button type="button" id="browseBtn" class="link-btn">browse files</button></p>
+      <p id="fileInfo" class="file-info"></p>
+    </div>
+
+    <section class="card">
+      <div class="row">
+        <label for="targetSize">Target Max Size</label>
+        <select id="targetSize">
+          <option value="9.5" selected>Under 10 MB (9.5 MB max)</option>
+          <option value="5">Under 5 MB</option>
+          <option value="2">Under 2 MB</option>
+          <option value="1">Under 1 MB</option>
+        </select>
+      </div>
+
+      <button type="button" id="compressBtn" class="btn primary" disabled>Compress PDF</button>
+
+      <div id="progressBox" class="progress-box hidden">
+        <div id="progressText" class="progress-text">Preparing...</div>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div id="resultBox" class="result-box hidden">
+        <div class="stats">
+          <div><span>Original:</span> <strong id="origSize">-</strong></div>
+          <div><span>Compressed:</span> <strong id="newSize">-</strong></div>
+          <div><span>Saved:</span> <strong id="savedPct">-</strong></div>
+        </div>
+        <button type="button" id="downloadBtn" class="btn success">Download Compressed PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
